@@ -1,4 +1,4 @@
-# Copyright 2024 PRIME team and/or its affiliates
+﻿# Copyright 2024 PRIME team and/or its affiliates
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -20,18 +20,26 @@ from .prime import PrimeRewardManager
 
 # Note(haibin.lin): no need to include all reward managers here in case of complicated dependencies
 __all__ = [
-    "BatchRewardManager",
-    "DAPORewardManager",
-    "NaiveRewardManager",
-    "PrimeRewardManager",
-    "register",
-    "get_reward_manager_cls",
+    'BatchRewardManager',
+    'DAPORewardManager',
+    'NaiveRewardManager',
+    'PrimeRewardManager',
+    'register',
+    'get_reward_manager_cls',
 ]
+
+# Optional MCP-RLM reward manager registration
+try:
+    from .mcp_rlm import MCPRLMRewardManager  # noqa: F401
+
+    __all__.append('MCPRLMRewardManager')
+except ImportError:
+    pass
 
 # Import experimental reward managers to ensure they are registered
 try:
     from verl.experimental.reward_loop.reward_manager.limited import RateLimitedRewardManager  # noqa: F401
 
-    __all__.append("RateLimitedRewardManager")
+    __all__.append('RateLimitedRewardManager')
 except ImportError:
     pass  # Optional dependency, may not be available
